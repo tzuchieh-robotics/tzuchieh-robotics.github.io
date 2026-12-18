@@ -43,16 +43,21 @@ code{font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .copy{float:right;margin:-4px 0 6px;background:transparent;color:var(--rose);border:1px solid var(--rose);border-radius:6px;min-height:44px;padding:0 14px;font:600 14px Inter,sans-serif;cursor:pointer}
 .copy:focus-visible,nav a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .alt{background:#21142a}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}.drone{width:100%;height:auto;border-radius:10px;display:block}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}}
 .diag{overflow-x:auto;margin-top:18px}.diag svg{min-width:720px;width:100%;display:block}
 @media(max-width:700px){.step{grid-template-columns:36px minmax(0,1fr)}.step p{grid-column:2}.fix{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:110px minmax(0,1fr) 56px}}
 </style>
 </head>
 <body>
 <header class="band">
- <div class="wrap">
+ <div class="wrap hero">
+  <div>
   <h1>AR.Drone person following</h1>
   <p class="lead">In this project I built my own control system on top of the Parrot AR.Drone 2.0's black-box stock controller. VIO tells it where it is, so it can follow a person I click on and dodge obstacles along the way, with just the front camera and IMU. Everything heavy runs on my laptop over Wi-Fi.</p>
   <nav class="scroll"><a href="#architecture">Architecture</a><a href="#localization">Localization</a><a href="#tracking">Tracking</a><a href="#control">Control</a><a href="#lessons">What we learned</a><a href="#run">Run it</a><a href="https://github.com/tzuchieh-robotics/AR-Drone-2.0-VIO-person-tracking-obstacle-avoidance">Code on GitHub</a></nav>
+  </div>
+  <img class="drone" src="drone.jpg" alt="The AR.Drone 2.0 hovering in a building atrium in front of a spiral staircase" width="900" height="900">
  </div>
 </header>
 
