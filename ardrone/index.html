@@ -176,10 +176,10 @@ code{font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
    </svg>
   </div>
   <p class="cap">Solid boxes: ours, on the laptop. Dashed boxes: the drone's stock firmware. The integral terms learn a tilt trim and a yaw trim in flight; they stop growing while the command is at its limit.</p>
-  <h3 style="margin-top:34px">Why VINS, not the drone's own odometry</h3>
-  <p>The drone reports its own speed and yaw. Integrating them over the same flight gives the blue path; VINS gives the pink one, drawn over the VINS landmarks (grey). The drone's yaw drifts 98° in 287 s, so its path leaves the hallway and ends 90 m from VINS.</p>
-  <video src="drift.mp4" poster="drift.jpg" controls muted playsinline loop preload="metadata" style="max-width:640px"></video>
-  <p class="cap">Flight of 17 Dec 2026, 8× speed, 10 m grid. Both paths start at the same point and heading. There is no ground truth; the hallway walls show which path is possible.</p>
+  <h3 style="margin-top:34px">Hover with position control on, off, on</h3>
+  <p>One hover on 15 Dec 2026. With the VINS loops on, the drone stays within 0.38 m of where it started for 36 s (RMS 0.14 m). Switched off, the drone hovers on its own speed estimate and drifts 0.78 m in 8.8 s. Switched on again, it stops and holds.</p>
+  <video src="hover.mp4" poster="hover.jpg" controls muted playsinline loop preload="metadata" style="max-width:540px"></video>
+  <p class="cap">VINS top view, 2× speed, 0.2 m grid. Pink: position control on. Blue: off, the drone's own hover; VINS only records.</p>
  </div>
 </section>
 
