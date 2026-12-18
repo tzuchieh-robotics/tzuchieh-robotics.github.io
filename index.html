@@ -149,6 +149,124 @@
       </table>
 
       <h1 id="project">Selected Projects</h1>
+      <h2 id="planning" class="subhead">Robot Planning &amp; Control</h2>
+      <table class="projects">
+        <tbody>
+
+          <!-- AR.Drone VIO person following -->
+          <tr><td>
+            <div class="project_cell media">
+              <img src="assets/img/ardrone_follow.gif" alt="AR.Drone camera view following a person with mask, Kalman estimate and planned path" class="zoom" loading="lazy">
+            </div>
+            <div class="project_cell">
+              <p class="proj_title">VIO-Based Person Following and Obstacle Avoidance on a Black-Box Drone</p>
+              <p class="proj_meta">Personal project &middot; Dec. 2026</p>
+              <p>
+                [<a href="ardrone/" target="_blank">Project Page</a>]
+                [<a href="https://github.com/tzuchieh-robotics/AR-Drone-2.0-VIO-person-tracking-obstacle-avoidance" target="_blank">Code</a>]
+              </p>
+              <ul>
+                <li>Built nested position, speed, height and yaw loops on top of the Parrot AR.Drone 2.0's black-box stock controller, closed only through VINS-Mono VIO from the front camera and IMU; the hover stays within <b>0.38 m</b> for 36 s, while the drone's own hover drifts 0.78 m in 9 s.</li>
+                <li>Followed a clicked person with YOLO26 segmentation, ReID and a 1.7 m height prior, planning around obstacles with Elastic-Tracker: <b>259 s</b> of following in a 5-minute flight with <b>zero</b> emergency stops.</li>
+              </ul>
+            </div>
+          </td></tr>
+
+          <!-- Tiami drone tracking -->
+          <tr><td>
+            <div class="project_cell media">
+              <img src="assets/img/tiami_tracking.jpg" alt="Drone view tracking vehicles with metric depth map overlay" class="zoom" loading="lazy">
+            </div>
+            <div class="project_cell">
+              <p class="proj_title">Autonomous Person and Vehicle Tracking for Drone System</p>
+              <p class="proj_meta">Tiami Networks &middot; Jun. 2026 – Oct. 2026</p>
+              <p>
+                Built person and vehicle tracking with reactive obstacle avoidance on a Skydio 2 drone using a single low-resolution RGB camera.
+                Calibrated Depth Anything V2 for metric outdoor depth and combined it with OSNet Re-ID, running at 15 FPS with TensorRT.
+                Achieved zero tracking loss for vehicles at up to 12 km/h over a 1,500 m² urban area, and a <b>90%</b> success rate in a forest.
+              </p>
+            </div>
+          </td></tr>
+
+          <!-- MBot -->
+          <tr><td>
+            <div class="project_cell media">
+              <img src="assets/img/mbot.gif" alt="MBot autonomously exploring a maze" class="zoom" loading="lazy">
+            </div>
+            <div class="project_cell">
+              <p class="proj_title">Autonomous Mobile Robot Exploration with LiDAR using MBot</p>
+              <p class="proj_meta">ROB 550 &middot; Oct. 2025 – Dec. 2025</p>
+              <p>
+                [<a href="https://www.youtube.com/shorts/_0IkB5pFTMM" target="_blank">Video</a>]
+                [<a href="docs/ROB550_BotLab_Report.pdf" target="_blank">Report</a>]
+                [<a href="assets/img/mbot_localization.png" target="_blank">Map</a>]
+                [<a href="assets/img/mbot_scissor_lift.png" target="_blank">CAD</a>]
+                <br>
+                Full autonomy stack on a differential-drive robot: occupancy-grid mapping, Monte Carlo localization, A* planning, and frontier exploration.
+                Reduced mapping error by <b>50%</b> (10 cm → &lt;5 cm) with a thread-safe C++ scan buffer in ROS2, and designed a scissor lift
+                with a 2.8× extension ratio for stacking crates.
+              </p>
+            </div>
+          </td></tr>
+
+          <!-- Rescue robot -->
+          <tr><td>
+            <div class="project_cell media">
+              <img src="assets/img/rescue_robot.gif" alt="Rescue robot mapping an unknown environment, RViz and real-world views" class="zoom fit" loading="lazy">
+            </div>
+            <div class="project_cell">
+              <p class="proj_title">Rescue Robot with Autonomous Mapping and Object Detection</p>
+              <p class="proj_meta">NTHU Reliable Computing Lab &middot; 2022 – 2023</p>
+              <p>
+                [<a href="https://www.youtube.com/watch?v=stnFmaoAbVs" target="_blank">Video</a>]
+                <br>
+                Built an autonomous ground vehicle with LiDAR, depth camera, and odometry that explores unknown disaster areas and marks casualties.
+                Fused 2D/3D sensing and offloaded computation over ROS, reaching over <b>90%</b> exploration coverage in real-world tests.
+                Won <b>3rd place</b> and an honorable mention at the department project competition.
+              </p>
+            </div>
+          </td></tr>
+
+          <!-- RL arm -->
+          <tr><td>
+            <div class="project_cell media">
+              <img src="assets/img/rl_arm.gif" alt="TD3-trained 6-DoF arm reaching target poses in PyBullet" class="zoom" loading="lazy">
+            </div>
+            <div class="project_cell">
+              <p class="proj_title">Application of Reinforcement Learning in Step Convergence for 6-DoF Robotic Arm Movement Path</p>
+              <p class="proj_meta">Gyro Systems &middot; 2023 – 2024</p>
+              <p>
+                [<a href="https://www.youtube.com/watch?v=ahpbagthPyY" target="_blank">Video</a>]
+                [<a href="assets/img/td3_arch.png" target="_blank">Architecture</a>]
+                [<a href="docs/RL_Arm_Poster.pdf" target="_blank">Poster</a>]
+                [<a href="docs/Pose_Estimation_Review.pdf" target="_blank">Pose Estimation Review</a>]
+                <br>
+                Applied TD3 with designed observation and reward functions to guide a velocity-controlled arm to target poses for lifting FOUPs,
+                trained in a PyBullet digital twin to reduce steps compared with hand-tuned industrial paths.
+              </p>
+            </div>
+          </td></tr>
+
+          <!-- Water -->
+          <tr><td>
+            <div class="project_cell media">
+              <img src="assets/img/water_sim.png" alt="Fluid simulation of water in a moving glass" class="zoom fit">
+            </div>
+            <div class="project_cell">
+              <p class="proj_title">Trajectory Optimization of a Glass of Water</p>
+              <p class="proj_meta">Undergraduate Research &middot; NTHU</p>
+              <p>
+                [<a href="assets/img/water_traj.png" target="_blank">Trajectory</a>]
+                <br>
+                Optimized polynomial trajectories under acceleration limits using geometric analysis, and simulated the fluid dynamics during motion,
+                showing that cubic polynomials yield smoother motion. Represented the College of Engineering in the internal selection for the Chun-Tsung Annual Conference.
+              </p>
+            </div>
+          </td></tr>
+
+        </tbody>
+      </table>
+
       <h2 id="perception" class="subhead">Perception &amp; Reconstruction</h2>
       <table class="projects">
         <tbody>
@@ -252,105 +370,6 @@
               <p>
                 Trained an attention-gated U-Net with a four-level encoder on Cityscapes,
                 reaching <b>93.67%</b> pixel-wise accuracy after 71 epochs.
-              </p>
-            </div>
-          </td></tr>
-
-        </tbody>
-      </table>
-
-      <h2 id="planning" class="subhead">Robot Planning &amp; Control</h2>
-      <table class="projects">
-        <tbody>
-
-          <!-- Tiami drone tracking -->
-          <tr><td>
-            <div class="project_cell media">
-              <img src="assets/img/tiami_tracking.jpg" alt="Drone view tracking vehicles with metric depth map overlay" class="zoom" loading="lazy">
-            </div>
-            <div class="project_cell">
-              <p class="proj_title">Autonomous Person and Vehicle Tracking for Drone System</p>
-              <p class="proj_meta">Tiami Networks &middot; Jun. 2026 – Oct. 2026</p>
-              <p>
-                Built person and vehicle tracking with reactive obstacle avoidance on a Skydio 2 drone using a single low-resolution RGB camera.
-                Calibrated Depth Anything V2 for metric outdoor depth and combined it with OSNet Re-ID, running at 15 FPS with TensorRT.
-                Achieved zero tracking loss for vehicles at up to 12 km/h over a 1,500 m² urban area, and a <b>90%</b> success rate in a forest.
-              </p>
-            </div>
-          </td></tr>
-
-          <!-- MBot -->
-          <tr><td>
-            <div class="project_cell media">
-              <img src="assets/img/mbot.gif" alt="MBot autonomously exploring a maze" class="zoom" loading="lazy">
-            </div>
-            <div class="project_cell">
-              <p class="proj_title">Autonomous Mobile Robot Exploration with LiDAR using MBot</p>
-              <p class="proj_meta">ROB 550 &middot; Oct. 2025 – Dec. 2025</p>
-              <p>
-                [<a href="https://www.youtube.com/shorts/_0IkB5pFTMM" target="_blank">Video</a>]
-                [<a href="docs/ROB550_BotLab_Report.pdf" target="_blank">Report</a>]
-                [<a href="assets/img/mbot_localization.png" target="_blank">Map</a>]
-                [<a href="assets/img/mbot_scissor_lift.png" target="_blank">CAD</a>]
-                <br>
-                Full autonomy stack on a differential-drive robot: occupancy-grid mapping, Monte Carlo localization, A* planning, and frontier exploration.
-                Reduced mapping error by <b>50%</b> (10 cm → &lt;5 cm) with a thread-safe C++ scan buffer in ROS2, and designed a scissor lift
-                with a 2.8× extension ratio for stacking crates.
-              </p>
-            </div>
-          </td></tr>
-
-          <!-- Rescue robot -->
-          <tr><td>
-            <div class="project_cell media">
-              <img src="assets/img/rescue_robot.gif" alt="Rescue robot mapping an unknown environment, RViz and real-world views" class="zoom fit" loading="lazy">
-            </div>
-            <div class="project_cell">
-              <p class="proj_title">Rescue Robot with Autonomous Mapping and Object Detection</p>
-              <p class="proj_meta">NTHU Reliable Computing Lab &middot; 2022 – 2023</p>
-              <p>
-                [<a href="https://www.youtube.com/watch?v=stnFmaoAbVs" target="_blank">Video</a>]
-                <br>
-                Built an autonomous ground vehicle with LiDAR, depth camera, and odometry that explores unknown disaster areas and marks casualties.
-                Fused 2D/3D sensing and offloaded computation over ROS, reaching over <b>90%</b> exploration coverage in real-world tests.
-                Won <b>3rd place</b> and an honorable mention at the department project competition.
-              </p>
-            </div>
-          </td></tr>
-
-          <!-- RL arm -->
-          <tr><td>
-            <div class="project_cell media">
-              <img src="assets/img/rl_arm.gif" alt="TD3-trained 6-DoF arm reaching target poses in PyBullet" class="zoom" loading="lazy">
-            </div>
-            <div class="project_cell">
-              <p class="proj_title">Application of Reinforcement Learning in Step Convergence for 6-DoF Robotic Arm Movement Path</p>
-              <p class="proj_meta">Gyro Systems &middot; 2023 – 2024</p>
-              <p>
-                [<a href="https://www.youtube.com/watch?v=ahpbagthPyY" target="_blank">Video</a>]
-                [<a href="assets/img/td3_arch.png" target="_blank">Architecture</a>]
-                [<a href="docs/RL_Arm_Poster.pdf" target="_blank">Poster</a>]
-                [<a href="docs/Pose_Estimation_Review.pdf" target="_blank">Pose Estimation Review</a>]
-                <br>
-                Applied TD3 with designed observation and reward functions to guide a velocity-controlled arm to target poses for lifting FOUPs,
-                trained in a PyBullet digital twin to reduce steps compared with hand-tuned industrial paths.
-              </p>
-            </div>
-          </td></tr>
-
-          <!-- Water -->
-          <tr><td>
-            <div class="project_cell media">
-              <img src="assets/img/water_sim.png" alt="Fluid simulation of water in a moving glass" class="zoom fit">
-            </div>
-            <div class="project_cell">
-              <p class="proj_title">Trajectory Optimization of a Glass of Water</p>
-              <p class="proj_meta">Undergraduate Research &middot; NTHU</p>
-              <p>
-                [<a href="assets/img/water_traj.png" target="_blank">Trajectory</a>]
-                <br>
-                Optimized polynomial trajectories under acceleration limits using geometric analysis, and simulated the fluid dynamics during motion,
-                showing that cubic polynomials yield smoother motion. Represented the College of Engineering in the internal selection for the Chun-Tsung Annual Conference.
               </p>
             </div>
           </td></tr>
