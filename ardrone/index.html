@@ -43,6 +43,7 @@ code{font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .copy{float:right;margin:-4px 0 6px;background:transparent;color:var(--rose);border:1px solid var(--rose);border-radius:6px;min-height:44px;padding:0 14px;font:600 14px Inter,sans-serif;cursor:pointer}
 .copy:focus-visible,nav a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .alt{background:#21142a}
+.diag{overflow-x:auto;margin-top:18px}.diag svg{min-width:720px;width:100%;display:block}
 @media(max-width:700px){.step{grid-template-columns:36px minmax(0,1fr)}.step p{grid-column:2}.fix{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:110px minmax(0,1fr) 56px}}
 </style>
 </head>
@@ -51,16 +52,47 @@ code{font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
  <div class="wrap">
   <h1>AR.Drone person following</h1>
   <p class="lead">A Parrot AR.Drone 2.0 follows a person you click on, keeps about 3 m away and avoids obstacles, using only its front camera and IMU. All estimation and planning run on a laptop GPU over Wi-Fi.</p>
-  <nav class="scroll"><a href="#pipeline">Pipeline</a><a href="#results">Results</a><a href="#lessons">What we learned</a><a href="#run">Run it</a><a href="https://github.com/tzuchieh-robotics/AR-Drone-2.0-VIO-person-tracking-obstacle-avoidance">Code on GitHub</a></nav>
-  <video src="flight.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video>
-  <p class="cap">Flight of 17 Dec 2026, 4× speed. Left: what the follower sees (orange box: the clicked person, red cross: Kalman estimate, green to blue: planned path for the next 3 s). Right: top view, centred between drone (white) and person (red).</p>
+  <nav class="scroll"><a href="#architecture">Architecture</a><a href="#localization">Localization</a><a href="#tracking">Tracking</a><a href="#lessons">What we learned</a><a href="#run">Run it</a><a href="https://github.com/tzuchieh-robotics/AR-Drone-2.0-VIO-person-tracking-obstacle-avoidance">Code on GitHub</a></nav>
  </div>
 </header>
 
-<section class="band alt" id="results">
+<section class="band alt" id="architecture">
  <div class="wrap">
-  <h2>One 5-minute flight, no emergency stop</h2>
-  <div class="figs">
+  <h2>Architecture</h2>
+  <p>The drone only streams video and IMU and takes tilt, climb and yaw commands. Everything else runs on the laptop: localization (where the drone is) and tracking (where the person is, and how to fly there).</p>
+  <div class="diag">
+   <svg viewBox="0 0 1000 320" role="img" aria-label="Data flow: drone camera and IMU go to VINS-Mono for pose; camera goes to detection, ReID and person depth, then a Kalman filter; pose, person and depth map go to Elastic-Tracker, whose plan goes to the position-hold controller, which sends commands back to the drone over Wi-Fi.">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8f7aa8"/></marker></defs>
+    <g fill="none" stroke="#8f7aa8" stroke-width="2" marker-end="url(#ar)">
+     <path d="M170 135H222V65H232"/><path d="M170 165H222V235H232"/>
+     <path d="M422 235H462"/><path d="M432 65H690V130"/><path d="M560 65V192"/>
+     <path d="M652 235H690V172"/><path d="M832 150H858"/><path d="M920 185V292H95V197"/>
+    </g>
+    <g font-family="Inter,sans-serif" text-anchor="middle">
+     <text x="330" y="20" fill="#ff8fa3" font-size="13" font-weight="600">LOCALIZATION</text>
+     <text x="327" y="192" fill="#ff8fa3" font-size="13" font-weight="600">TRACKING</text>
+     <g fill="#2c1c33" stroke="#ff8fa3" stroke-width="1.5">
+      <rect x="20" y="110" width="150" height="85" rx="10"/><rect x="232" y="32" width="200" height="66" rx="10"/>
+      <rect x="232" y="202" width="190" height="66" rx="10"/><rect x="462" y="202" width="190" height="66" rx="10"/>
+      <rect x="690" y="115" width="142" height="70" rx="10"/><rect x="858" y="115" width="124" height="70" rx="10"/>
+     </g>
+     <g fill="#f4eef6" font-size="15" font-weight="600">
+      <text x="95" y="140">AR.Drone 2.0</text><text x="332" y="60">VINS-Mono</text><text x="327" y="230">YOLO26n-seg + ReID</text>
+      <text x="557" y="230">Person in 3D</text><text x="761" y="145">Elastic-Tracker</text><text x="920" y="145">Position hold</text>
+     </g>
+     <g fill="#c9bcd3" font-size="12">
+      <text x="95" y="160">camera 30 Hz</text><text x="95" y="177">IMU 200 Hz</text>
+      <text x="332" y="80">pose, in Docker</text><text x="327" y="250">who, ByteTrack ids</text>
+      <text x="557" y="250">1.7 m prior / depth, Kalman</text><text x="761" y="166">3 s plan, obstacles</text>
+      <text x="920" y="166">PD tilt, height, yaw</text><text x="600" y="57">pose</text>
+      <text x="508" y="312" fill="#8f7aa8">commands over Wi-Fi</text>
+     </g>
+    </g>
+   </svg>
+  </div>
+  <video src="flight.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video>
+  <p class="cap">Whole system, flight of 17 Dec 2026, 4× speed. Left: what the follower sees. Right: top view, centred between drone (white) and person (red).</p>
+  <div class="figs" style="margin-top:30px">
    <div class="fig"><b>259 s</b><span>following, of 295 s in the air</span></div>
    <div class="fig"><b>0</b><span>planner emergency stops (6 in the flight before the depth fix)</span></div>
    <div class="fig"><b>8 Hz</b><span>person updates, 0.3–0.5 s end-to-end delay (estimated)</span></div>
@@ -69,23 +101,35 @@ code{font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
  </div>
 </section>
 
-<section class="band" id="pipeline">
+<section class="band" id="localization">
  <div class="wrap">
-  <h2>From pixels to stick commands</h2>
+  <h2>Localization</h2>
+  <p>VINS-Mono fuses the 640×360 front camera with the 200 Hz IMU and gives the drone's position, yaw and height in metres. The controller trusts only VINS: the drone's own yaw drifts right and its altitude hold is not used.</p>
+  <video src="localization.mp4" poster="localization.jpg" controls muted playsinline loop preload="metadata"></video>
+  <p class="cap">60 s of the same flight, 2× speed. Left: camera with the VINS landmarks of the sliding window projected in (colour: distance, near green to far red). Right: top view of the VINS path (pink) and all landmarks so far (grey).</p>
+  <p style="margin-top:14px">Height drifts about 0.5 m over a 130 m flight. Loop closure and a fixed camera–IMU extrinsic were tested offline and did not reduce it.</p>
+ </div>
+</section>
+
+<section class="band alt" id="tracking">
+ <div class="wrap">
+  <h2>Tracking</h2>
+  <video src="tracking.mp4" poster="tracking.jpg" controls muted playsinline loop preload="metadata"></video>
+  <p class="cap">44 s of following, 2× speed. Orange: the clicked person and their mask; red cross: Kalman estimate; green to blue: the planned path for the next 3 s. Right: top view with measured (orange) and filtered (red) person positions.</p>
   <div class="steps" id="steps"></div>
   <h3 style="margin-top:34px">GPU time per frame</h3>
   <div class="bars" id="bars"></div>
  </div>
 </section>
 
-<section class="band alt" id="lessons">
+<section class="band" id="lessons">
  <div class="wrap">
   <h2>What broke, and the fix</h2>
   <div id="fixes"></div>
  </div>
 </section>
 
-<section class="band" id="run">
+<section class="band alt" id="run">
  <div class="wrap">
   <h2>Run it</h2>
   <p>Join the drone's Wi-Fi, start the recorder with following on, press <code>t</code> to take off and <code>p</code> for position hold, then left-click a person in the “AR.Drone follow” window. Right click stops following; space lands.</p>
@@ -98,7 +142,6 @@ code{font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 <script>
 {
 const steps=[
- ["Pose","VINS-Mono on the 640×360 front camera and the 200 Hz IMU, in Docker. Position, yaw and height all come from it; the drone's own yaw and altitude are not trusted."],
  ["Who","YOLO26n-seg + ByteTrack find people; a click picks one. A ReID model (yolo26n-reid) keeps their look and finds them again after they leave the frame."],
  ["Where","Distance from the box height, assuming 1.7 m tall, when head and feet are in view; else Depth Anything V2 over the person's mask. A position-only Kalman filter drops measurements more than 1 m off."],
  ["Path","Elastic-Tracker (ICRA 2022) plans 3 s ahead at up to 1.2 m/s: 3 m from the person, keeping them visible, around obstacles from the depth map. It replans from the drone's real state once it falls 0.5 m behind."],
